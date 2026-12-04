@@ -30,13 +30,20 @@ jobs:
           # Android SDK at $ANDROID_HOME, and AGP auto-downloads anything else
           # it needs during the Gradle build below. We just accept licenses
           # up front -- a plain `sdkmanager --licenses` call.
-          SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -maxdepth 2 -name sdkmanager | sort -V | tail -1)"
-          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          if [ -d "$ANDROID_HOME/cmdline-tools" ]; then
+            SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -maxdepth 2 -name sdkmanager | sort -V | tail -1 | head -1)"
+            if [ -n "$SDKMANAGER" ]; then
+              yes | "$SDKMANAGER" --licenses > /dev/null || true
+            fi
+          fi
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.14.4'
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
 
       - name: Build Debug APK
         run: ./gradlew assembleDebug
