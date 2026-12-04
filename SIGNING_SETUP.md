@@ -12,14 +12,14 @@ JitPack repository is already configured in `settings.gradle`.
 ## To build a SIGNED AAB in GitHub Actions
 
 Add these secrets to your repository:
-**Settings > Secrets and variables > Actions > New repository secret**
+**Settings > Secrets and variables -> Actions -> New repository secret**
 
 | Secret | Description |
 |--------|-------------|
-| `ANDROID_KEYSTORE_BASE64` | Base64-encoded contents of your `release-keystore.jks` |
-| `ANDROID_KEYSTORE_PASSWORD` | The store password you chose |
-| `ANDROID_KEY_ALIAS` | The key alias (e.g. `upload`) |
-| `ANDROID_KEY_PASSWORD` | The key password you chose |
+| `ANDROID_KEYSTORE_BASE64` | Base64-encoded contents of your `release-keystore.jks` file |
+| `RELEASE_STORE_PASSWORD` | The keystore store password |
+| `RELEASE_KEY_ALIAS` | The key alias (e.g. `upload`) |
+| `RELEASE_KEY_PASSWORD` | The key password |
 
 ### Generate a keystore locally
 

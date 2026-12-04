@@ -18,10 +18,15 @@ android {
 
     signingConfigs {
         release {
-            storeFile file("release-keystore.jks")
-            storePassword System.env.ANDROID_KEYSTORE_PASSWORD ?: "android"
-            keyAlias System.env.ANDROID_KEY_ALIAS ?: "androiddebugkey"
-            keyPassword System.env.ANDROID_KEY_PASSWORD ?: "android"
+            val keystoreProps = Properties()
+            val propsFile = file("keystore.properties")
+            if (propsFile.exists()) {
+                propsFile.inputStream().use { keystoreProps.load(it) }
+            }
+            storeFile file(keystoreProps.getProperty("storeFile", System.env.RELEASE_KEYSTORE_FILE ?: "release-keystore.jks"))
+            storePassword keystoreProps.getProperty("storePassword", System.env.RELEASE_STORE_PASSWORD ?: "android")
+            keyAlias keystoreProps.getProperty("keyAlias", System.env.RELEASE_KEY_ALIAS ?: "androiddebugkey")
+            keyPassword keystoreProps.getProperty("keyPassword", System.env.RELEASE_KEY_PASSWORD ?: "android")
         }
     }
 
